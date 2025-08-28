@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉCLOSION - L'Université Privée de l'Hypersensibilité</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .luxury-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.3)"/><circle cx="5" cy="5" r="0.5" fill="rgba(255,255,255,0.2)"/><circle cx="15" cy="15" r="0.5" fill="rgba(255,255,255,0.2)"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>') repeat;
+            animation: twinkle 20s linear infinite;
+        }
+        
+        @keyframes twinkle {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-100px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #f093fb, #f5f7fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(240, 147, 251, 0.5);
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        
+        .exclusive-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .nav {
+            background: rgba(248, 249, 250, 0.95);
+            padding: 25px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f093fb, #f5f7fa);
+            color: #1a1a2e;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(240, 147, 251, 0.4);
+        }
+        
+        .content {
+            padding: 50px 40px;
+        }
+        
+        .section {
+            display: none;
+            animation: slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes slideInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+        
+        h2 {
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            color: #333;
+            margin: 40px 0 20px 0;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .philosophy-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px 0;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .philosophy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            margin: -2px;
+            border-radius: inherit;
+            z-index: -1;
+        }
+        
+        .revolutionary-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .phases-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .phase-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border-top: 5px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .phase-card:nth-child(1) { border-top-color: #ff6b6b; }
+        .phase-card:nth-child(2) { border-top-color: #4ecdc4; }
+        .phase-card:nth-child(3) { border-top-color: #45b7d1; }
+        .phase-card:nth-child(4) { border-top-color: #f093fb; }
+        
+        .phase-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .phase-number {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .phase-card:nth-child(1) .phase-number { background: #ff6b6b; }
+        .phase-card:nth-child(2) .phase-number { background: #4ecdc4; }
+        .phase-card:nth-child(3) .phase-number { background: #45b7d1; }
+        .phase-card:nth-child(4) .phase-number { background: #f093fb; }
+        
+        .phase-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a2e;
+        }
+        
+        .modules-count {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .differentiators {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .diff-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .diff-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .diff-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: shimmer 3s linear infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .diff-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .diff-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .premium-section {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .premium-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="luxury" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:rgba(240,147,251,0.1)"/><stop offset="100%" style="stop-color:transparent"/></radialGradient></defs><rect width="100" height="100" fill="url(%23luxury)"/></svg>');
+            animation: luxuryGlow 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes luxuryGlow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        .premium-price {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 20px 0;
+            background: linear-gradient(45deg, #f093fb, #f5f7fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .elite-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            text-align: left;
+        }
+        
+        .elite-feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .concept-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #f093fb;
+            transition: all 0.3s ease;
+        }
+        
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .concept-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+        
+        .creator-section {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(102, 126, 234, 0.1));
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .creator-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .creator-title {
+            font-size: 1.2rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .exclusivity-warning {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, #f093fb, #f5f7fa);
+            color: #1a1a2e;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(240, 147, 251, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 20px;
+            }
+            
+            .hero {
+                padding: 40px 20px;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .phases-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .premium-price {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="luxury-gradient">
+    <div class="container">
+        <div class="hero">
+            <div class="hero-content">
+                <div class="logo">✨ ÉCLOSION</div>
+                <div class="tagline">L'Université Privée de l'Hypersensibilité d'Élite</div>
+                <div class="tagline" style="font-size: 1.2rem; opacity: 0.8;">Transformer votre neurobiologie unique en super-pouvoir</div>
+                <div class="exclusive-badge">🔒 50 places par an maximum</div>
+            </div>
+        </div>
+        
+        <div class="nav">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('vision')">Vision Révolutionnaire</button>
+                <button class="nav-btn" onclick="showSection('methode')">La Méthode</button>
+                <button class="nav-btn" onclick="showSection('parcours')">Parcours 27 Modules</button>
+                <button class="nav-btn" onclick="showSection('innovations')">Innovations Uniques</button>
+                <button class="nav-btn" onclick="showSection('elite')">Accompagnement d'Élite</button>
+                <button class="nav-btn" onclick="showSection('creatrice')">La Créatrice</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Section Vision -->
+            <div id="vision" class="section active">
+                <h2>🌟 Une Vision Révolutionnaire</h2>
+                
+                <div class="philosophy-card">
+                    <div class="revolutionary-text">
+                        "NE PAS guérir votre dépression génétique - TRANSFORMER votre relation à cette neurobiologie unique"
+                    </div>
+                    <p style="text-align: center; font-size: 1.1rem; line-height: 1.8;">
+                        Éclosion révolutionne l'approche traditionnelle. Au lieu de vous adapter au monde, nous créons un système qui s'adapte à VOUS. 
+                        Respectons vos cycles, honorons votre fonctionnement naturel, et transformons votre "différence" en force vivante.
+                    </p>
+                </div>
+                
+                <h3>💎 Pourquoi Éclosion est Unique au Monde</h3>
+                
+                <div class="differentiators">
+                    <div class="diff-card">
+                        <span class="diff-icon">🧬</span>
+                        <div class="diff-title">Expertise Vécue</div>
+                        <div>Créé par quelqu'un qui a vécu et transformé sa propre dépression génétique</div>
+                    </div>
+                    
+                    <div class="diff-card">
+                        <span class="diff-icon">🎯</span>
+                        <div class="diff-title">Spécialisation Absolue</div>
+                        <div>100% focalisé sur dépression héréditaire et hypersensibilité</div>
+                    </div>
+                    
+                    <div class="diff-card">
+                        <span class="diff-icon">🕰️</span>
+                        <div class="diff-title">Liberté Temporelle</div>
+                        <div>Zéro contrainte d'agenda - suivez à votre rythme naturel</div>
+                    </div>
+                    
+                    <div class="diff-card">
+                        <span class="diff-icon">🏆</span>
+                        <div class="diff-title">Excellence Premium</div>
+                        <div>Réservé aux femmes d'élite - investissement de 12.997€</div>
+                    </div>
+                </div>
+                
+                <div class="exclusivity-warning">
+                    ⚠️ IMPORTANT : Ce programme n'est pas pour tout le monde. Il s'adresse aux femmes d'exception qui investissent naturellement 10-25K€ dans leur développement.
+                </div>
+            </div>
+            
+            <!-- Section Méthode -->
+            <div id="methode" class="section">
+                <h2>🔬 La Méthode Éclosion</h2>
+                
+                <div class="philosophy-card">
+                    <h3 style="text-align: center; color: #667eea; margin-bottom: 20px;">🌸 Accompagnement 100% Autonome</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
+                        <div>❌ ZÉRO rendez-vous imposés</div>
+                        <div>❌ ZÉRO sessions live</div>
+                        <div>❌ ZÉRO horaires à respecter</div>
+                        <div>✅ Liberté TOTALE 24h/24</div>
+                        <div>✅ Rythme 100% personnel</div>
+                        <div>✅ Accès à vie</div>
+                    </div>
+                </div>
+                
+                <h3>🎯 Principes Révolutionnaires</h3>
+                
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="concept-title">🌊 Respect des Cycles Naturels</div>
+                        <p>Faites 3 modules puis prenez 2 mois de pause ? C'est parfaitement OK ! Nous respectons votre rythme neurobiologique unique.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-title">💯 Zéro Culpabilité</div>
+                        <p>Il n'y a pas de "retard" ou d'"échec" chez nous. Seulement votre parcours personnalisé d'évolution.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-title">🔄 Flexibilité Maximale</div>
+                        <p>Recommencez un module autant de fois que nécessaire. L'intégration profonde prime sur la vitesse.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-title">🧘‍♀️ Intégration Profonde</div>
+                        <p>Mieux vaut 1 module parfaitement intégré que 3 survolés. Nous privilégions la qualité de transformation.</p>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1)); padding: 30px; border-radius: 20px; text-align: center; margin: 40px 0;">
+                    <h4 style="color: #1a1a2e; font-size: 1.4rem; margin-bottom: 15px;">📦 Structure de Chaque Module</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <strong>🎬 Vidéo Complète</strong><br>
+                            Script détaillé avec avatar Heygen
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <strong>📱 Format TikTok</strong><br>
+                            Condensé actionnable 30-60s
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <strong>📋 Fiche Mémo PDF</strong><br>
+                            Synthèse pratique et actions
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Parcours -->
+            <div id="parcours" class="section">
+                <h2>🗺️ Votre Parcours de Transformation</h2>
+                
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <div style="font-size: 2rem; color: #667eea; font-weight: 700;">27 Modules • 4 Phases • 12-21 Mois</div>
+                    <div style="font-size: 1.2rem; color: #666; margin-top: 10px;">Un voyage méticuleux vers votre épanouissement complet</div>
+                </div>
+                
+                <div class="phases-container">
+                    <div class="phase-card">
+                        <div class="phase-number">1</div>
+                        <div class="phase-title">🛡️ STABILISATION & RECONQUÊTE</div>
+                        <div class="modules-count">Modules 1-18</div>
+                        <p><strong>Objectif :</strong> Créer votre sécurité intérieure et récupérer une énergie stable minimale</p>
+                        <br>
+                        <div style="font-size: 0.9rem; color: #666;">
+                            <strong>6 BLOCS :</strong><br>
+                            • Compréhension neurobiologique<br>
+                            • Stabilisation émotionnelle<br>
+                            • Méthode CRP<br>
+                            • Autonomie relationnelle<br>
+                            • Maîtrise quotidienne<br>
+                            • Protection environnementale
+                        </div>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <div class="phase-number">2</div>
+                        <div class="phase-title">💪 CONSOLIDATION & AUTONOMIE</div>
+                        <div class="modules-count">Modules 19-21</div>
+                        <p><strong>Objectif :</strong> Acquérir solidité et régularité - Fini les montagnes russes émotionnelles</p>
+                        <br>
+                        <div style="font-size: 0.9rem; color: #666;">
+                            • Prévention des rechutes<br>
+                            • Décisions complexes avec CRP<br>
+                            • Solidification des routines énergétiques
+                        </div>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <div class="phase-number">3</div>
+                        <div class="phase-title">🚀 EXPANSION & PROJETS</div>
+                        <div class="modules-count">Modules 22-24</div>
+                        <p><strong>Objectif :</strong> Aligner votre vie avec vos vraies priorités et valeurs profondes</p>
+                        <br>
+                        <div style="font-size: 0.9rem; color: #666;">
+                            • Redéfinition des valeurs<br>
+                            • Reprise de projets adaptée<br>
+                            • Structuration du futur désirable
+                        </div>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <div class="phase-number">4</div>
+                        <div class="phase-title">✨ RAYONNEMENT & TRANSMISSION</div>
+                        <div class="modules-count">Modules 25-27</div>
+                        <p><strong>Objectif :</strong> De la résilience à la force vivante - Créer un impact positif</p>
+                        <br>
+                        <div style="font-size: 0.9rem; color: #666;">
+                            • Développement créatif<br>
+                            • Relations et visibilité sociale<br>
+                            • Transmission et inspiration
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 40px; border-radius: 25px; text-align: center; margin: 40px 0;">
+                    <h3 style="color: white; margin-bottom: 20px;">⏱️ Votre Rythme, Vos Règles</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold;">4 mois</div>
+                            <div>Rythme intensif minimum</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold;">18 mois</div>
+                            <div>Rythme d'intégration optimal</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold;">∞</div>
+                            <div>Accès à vie - Aucune limite</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Innovations -->
+            <div id="innovations" class="section">
+                <h2>💡 Innovations Révolutionnaires</h2>
+                
+                <div class="philosophy-card">
+                    <div class="revolutionary-text" style="margin-bottom: 30px;">
+                        "Ces concepts n'existent nulle part ailleurs dans le monde"
+                    </div>
+                </div>
+                
+                <div class="concepts-grid">
+                    <div class="concept-card" style="border-left-color: #ff6b6b;">
+                        <div class="concept-title">💰 Revenu Minimum de Sérénité</div>
+                        <p><strong>MODULE 11 :</strong> Calculez votre seuil financier optimal où argent + bien-être s'équilibrent parfaitement. Une formule exclusive qui révolutionne votre rapport à l'argent.</p>
+                    </div>
+                    
+                    <div class="concept-card" style="border-left-color: #4ecdc4;">
+                        <div class="concept-title">🆘 Plan de Crise 24h</div>
+                        <p><strong>MODULE 6 :</strong> Protocole de survie hypersensible pour les moments les plus difficiles. Votre bouée de sauvetage émotionnelle prête à l'emploi.</p>
+                    </div>
+                    
+                    <div class="concept-card" style="border-left-color: #45b7d1;">
+                        <div class="concept-title">🎯 Méthode CRP</div>
+                        <p><strong>MODULE 8 :</strong> <strong>Concret, Réalisable, Positif</strong> - La signature méthodologique d'Éclosion pour prendre des décisions adaptées à votre neurobiologie unique.</p>
+                    </div>
+                    
+                    <div class="concept-card" style="border-left-color: #f093fb;">
+                        <div class="concept-title">🛡️ Protocole Imprévu</div>
+                        <p><strong>MODULE 17 :</strong> Comment gérer les événements inattendus sans s'effondrer. Innovation pratique pour votre stabilité à long terme.</p>
+                    </div>
+                    
+                    <div class="concept-card" style="border-left-color: #feca57;">
+                        <div class="concept-title">🌱 Accompagnement Adaptatif</div>
+                        <p>Le système s'adapte à VOUS, pas l'inverse. Première méthode au monde qui respecte totalement la neurobiologie hypersensible.</p>
+                    </div>
+                    
+                    <div class="concept-card" style="border-left-color: #6c5ce7;">
+                        <div class="concept-title">🔄 Transformation vs Guérison</div>
+                        <p>Nous ne "guérissons" pas votre différence - nous l'épanouissons. Une philosophie révolutionnaire qui change tout.</p>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(254, 202, 87, 0.1)); padding: 30px; border-radius: 20px; margin: 40px 0; border-left: 5px solid #ff6b6b;">
+                    <h3 style="color: #ff6b6b; margin-bottom: 15px;">🏆 Modules Phares - Différenciateurs Majeurs</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div><strong>Module 6 :</strong> Plan crise 24h</div>
+                        <div><strong>Module 8 :</strong> Méthode CRP</div>
+                        <div><strong>Module 11 :</strong> Revenu sérénité</div>
+                        <div><strong>Module 17 :</strong> Protocole imprévu</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Élite -->
+            <div id="elite" class="section">
+                <h2>👑 Accompagnement d'Élite</h2>
+                
+                <div class="premium-section">
+                    <h3 style="color: white; margin-bottom: 20px; font-size: 1.8rem;">💎 Investment Premium</h3>
+                    <div class="premium-price">12.997€</div>
+                    <div style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 30px;">
+                        Paiement comptant ou 12 mensualités de 1.083€
+                    </div>
+                    
+                    <div class="elite-features">
+                        <div class="elite-feature">
+                            <strong>✨ 27 Modules Complets</strong><br>
+                            Vidéos + PDF + TikTok
+                        </div>
+                        <div class="elite-feature">
+                            <strong>♾️ Accès à Vie</strong><br>
+                            Aucune limite de temps
+                        </div>
+                        <div class="elite-feature">
+                            <strong>🕰️ Liberté Totale</strong><br>
+                            Zéro contrainte d'agenda
+                        </div>
+                        <div class="elite-feature">
+                            <strong>🎯 Spécialisation Unique</strong><br>
+                            100% dépression génétique
+                        </div>
+                        <div class="elite-feature">
+                            <strong>🧬 Expertise Vécue</strong><br>
+                            Science + expérience authentique
+                        </div>
+                        <div class="elite-feature">
+                            <strong>🔒 Exclusivité</strong><br>
+                            50 places maximum par an
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>🎯 Cible Ultra-Premium</h3>
+                
+                <div style="background: rgba(102, 126, 234, 0.1); padding: 30px; border-radius: 20px; margin: 30px 0;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; text-align: center;">
+                        <div>
+                            <div style="font-size: 2rem; color: #667eea; font-weight: bold;">10K€+</div>
+                            <div>Revenus mensuels minimum</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; color: #667eea; font-weight: bold;">10-25K€</div>
+                            <div>Budget formation naturel</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; color: #667eea; font-weight: bold;">D'ÉLITE</div>
+                            <div>Entrepreneures, dirigeantes, professions libérales</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exclusivity-warning">
+                    🔒 "CE N'EST PAS POUR TOUT LE MONDE - ET C'EST PARFAIT !"<br>
+                    Nous pratiquons une sélection sur dossier. Si vous devez demander le prix, ce programme n'est probablement pas fait pour vous.
+                </div>
+                
+                <h3>💎 Pourquoi ce Positionnement "Rolex" ?</h3>
+                
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="concept-title">🌟 Seul au Monde</div>
+                        <p>Aucun autre programme ne se spécialise exclusivement dans la dépression génétique avec cette approche révolutionnaire.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-title">👑 Excellence Absolue</div>
+                        <p>27 modules créés avec une précision chirurgicale, fruit de l'expertise vécue la plus authentique.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-title">💰 ROI Exceptionnel</div>
+                        <p>Le coût d'une dépression non gérée (arrêts maladie, inefficacité, souffrance) dépasse largement cet investissement.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-title">🎯 Exclusivité Réelle</div>
+                        <p>50 places maximum par an garantissent une qualité d'accompagnement et une communauté d'élite exceptionnelles.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Créatrice -->
+            <div id="creatrice" class="section">
+                <h2>👤 Votre Créatrice d'Exception</h2>
+                
+                <div class="creator-section">
+                    <div class="creator-name">Cristelle Martins Da Silva</div>
+                    <div class="creator-title">Créatrice d'Éclosion • Experte de la Dépression Génétique</div>
+                    
+                    <div style="font-size: 1.1rem; line-height: 1.8; margin: 30px 0; text-align: left; max-width: 800px; margin-left: auto; margin-right: auto;">
+                        <p><strong>🧬 Une Expertise Unique :</strong> La seule spécialiste au monde qui combine expérience vécue authentique de la dépression génétique ET base scientifique rigoureuse.</p>
+                        
+                        <p><strong>✨ Hypersensible Transformée :</strong> J'ai transformé ma propre "différence" en expertise de pointe. Ce que j'enseigne, je l'ai vécu, testé et maîtrisé.</p>
+                        
+                        <p><strong>🎯 Spécialisation Absolue :</strong> 100% focalisée sur dépression génétique et hypersensibilité. Aucune dispersion, une maîtrise totale de mon domaine.</p>
+                    </div>
+                </div>
+                
+                <h3>🌟 Ma Philosophie Révolutionnaire</h3>
+                
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="concept-title">🚫 NE PAS Guérir</div>
+                        <p>Je ne cherche pas à "réparer" votre dépression génétique - elle fait partie de votre neurobiologie unique.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-title">🔄 TRANSFORMER</div>
+                        <p>Je vous apprends à transformer votre relation à cette différence pour en faire une force.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-title">🌊 Respecter les Cycles</div>
+                        <p>Honorer votre fonctionnement naturel au lieu de lutter contre lui.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-title">🏗️ Système Adaptatif</div>
+                        <p>Créer un environnement qui s'adapte à VOUS, pas l'inverse.</p>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 40px; border-radius: 25px; margin: 40px 0;">
+                    <h3 style="color: white; margin-bottom: 20px;">🏆 Mes Forces Uniques</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
+                        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px;">
+                            <strong>🔬 Neurobiologie Maîtrisée</strong><br>
+                            Compréhension approfondie des mécanismes de la dépression héréditaire
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px;">
+                            <strong>⚡ Cycles Énergétiques</strong><br>
+                            Expertise des rythmes naturels hypersensibles
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px;">
+                            <strong>💝 Transformation Culpabilité</strong><br>
+                            De la honte à l'acceptation puis à l'épanouissement
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px;">
+                            <strong>🎯 Méthodes Adaptatives</strong><br>
+                            Solutions qui respectent votre neurobiologie unique
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(240, 147, 251, 0.1); padding: 30px; border-radius: 20px; text-align: center;">
+                    <h3 style="color: #1a1a2e; margin-bottom: 15px;">⚠️ Mes Limites Assumées</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.6;">
+                        Je ne fais PAS de coaching business, pas de conseils financiers experts, pas de développement personnel généraliste. 
+                        Je reste dans mon domaine d'expertise : <strong>hypersensibilité et dépression génétique</strong>. 
+                        Cette authenticité est ma force.
+                    </p>
+                </div>
+                
+                <div class="cta-section">
+                    <h3 style="margin-bottom: 20px;">🌟 Vision à Long Terme</h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 30px;">
+                        Devenir LA référence mondiale de la dépression génétique et de l'hypersensibilité. 
+                        Changer le paradigme : de la pathologie à l'épanouissement.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0; text-align: left;">
+                        <div>📈 50 transformations d'élite par an</div>
+                        <div>🔬 Collaboration recherche scientifique</div>
+                        <div>📚 Formation de formatrices (licensing)</div>
+                        <div>🌍 Impact social et changement de paradigme</div>
+                    </div>
+                    
+                    <button class="cta-button" onclick="alert('Candidature sur dossier - Contactez Cristelle pour évaluation')">
+                        CANDIDATER SUR DOSSIER
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Cacher toutes les sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Désactiver tous les boutons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Afficher la section demandée
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Activer le bouton correspondant
+            event.target.classList.add('active');
+            
+            // Scroll vers le haut
+            document.querySelector('.content').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Animation d'entrée des cartes
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    entry.target.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                    
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, Math.random() * 200);
+                }
+            });
+        }, observerOptions);
+        
+        // Observer tous les éléments animables
+        document.querySelectorAll('.phase-card, .concept-card, .diff-card, .elite-feature').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Effet de parallaxe subtil pour le hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+        
+        // Animation des statistiques
+        function animateNumbers() {
+            const numberElements = document.querySelectorAll('.premium-price, .phase-number');
+            numberElements.forEach(el => {
+                if (el.textContent.includes('€')) {
+                    el.style.animation = 'numberGlow 2s ease-in-out infinite alternate';
+                }
+            });
+        }
+        
+        // CSS pour l'animation des nombres
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes numberGlow {
+                from { text-shadow: 0 0 20px rgba(240, 147, 251, 0.5); }
+                to { text-shadow: 0 0 30px rgba(240, 147, 251, 0.8), 0 0 40px rgba(240, 147, 251, 0.6); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Déclencher l'animation après chargement
+        setTimeout(animateNumbers, 1000);
+    </script>
+</body>
+</html>
